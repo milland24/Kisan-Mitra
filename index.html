@@ -1,0 +1,2964 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KisanMitra v4 | Smart Farmer Intelligence Dashboard</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@300,0..1&display=swap"
+    rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+  <style>
+    :root {
+      --earth: #2d4a1e;
+      --earth-dark: #1a2d10;
+      --soil: #6b4226;
+      --harvest: #e8a020;
+      --sky: #87ceeb;
+      --leaf: #5a9e3a;
+      --cream: #faf6ef;
+      --sand: #f0e8d5;
+      --text: #1c1f0e;
+      --muted: #5a5e4a;
+      --border: #ddd8c4;
+      --card: #ffffff;
+      --success: #2e7d32;
+      --warning: #e65100;
+      --green-light: #EAF3DE;
+      --green-mid: #639922;
+      --green-dark: #3B6D11;
+      --green-deep: #27500A;
+      --border-r-sm: 6px;
+      --border-r-md: 10px;
+      --border-r-lg: 16px;
+      --border-r-xl: 20px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: var(--cream);
+      color: var(--text);
+      font-family: 'Space Grotesk', sans-serif;
+      min-height: 100vh;
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 200;
+      background: rgba(45, 74, 30, 0.97);
+      backdrop-filter: blur(12px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      height: 64px;
+      border-bottom: 2px solid var(--harvest);
+    }
+
+    .nav-brand .logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.4rem;
+      color: #fff;
+      letter-spacing: -0.03em;
+    }
+
+    .nav-brand .sub {
+      font-size: 0.65rem;
+      color: var(--harvest);
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.75);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--harvest);
+    }
+
+    .location-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 20px;
+      padding: 6px 12px;
+      font-size: 0.75rem;
+      color: #fff;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .location-pill:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .location-pill .material-symbols-outlined {
+      font-size: 16px;
+      color: var(--harvest);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      margin-top: 64px;
+      background: linear-gradient(135deg, var(--earth-dark) 0%, var(--earth) 50%, #3d6b28 100%);
+      padding: 4rem 2rem 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero h1 span {
+      color: var(--harvest);
+    }
+
+    .hero p {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 1rem;
+      max-width: 600px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .stat-chip {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+      padding: 12px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .stat-chip .val {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--harvest);
+    }
+
+    .stat-chip .lbl {
+      font-size: 0.7rem;
+      color: rgba(255, 255, 255, 0.6);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    /* ── MAIN GRID ── */
+    .main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem;
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 2rem;
+    }
+
+    /* ── PANELS ── */
+    .panel {
+      background: var(--card);
+      border-radius: var(--border-r-xl);
+      padding: 2rem;
+      border: 2px solid var(--border);
+      box-shadow: 0 4px 24px rgba(45, 74, 30, 0.07);
+    }
+
+    .panel.full {
+      grid-column: 1/-1;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 1.5rem;
+    }
+
+    .section-header .material-symbols-outlined {
+      color: var(--leaf);
+      font-size: 26px;
+    }
+
+    .section-header h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--earth-dark);
+    }
+
+    .section-tag {
+      font-size: 0.68rem;
+      background: var(--green-light);
+      color: var(--green-dark);
+      padding: 2px 8px;
+      border-radius: 20px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-left: auto;
+    }
+
+    /* ── GEO BOX ── */
+    .geo-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .geo-box {
+      background: var(--sand);
+      border-radius: var(--border-r-lg);
+      padding: 1.5rem;
+      border: 1.5px dashed var(--border);
+      text-align: center;
+    }
+
+    .geo-box .icon-wrap {
+      width: 72px;
+      height: 72px;
+      background: var(--earth);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+    }
+
+    .geo-box .icon-wrap .material-symbols-outlined {
+      color: #fff;
+      font-size: 32px;
+    }
+
+    .geo-box h3 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      color: var(--earth-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .geo-box p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 1.2rem;
+      line-height: 1.5;
+    }
+
+    .location-result {
+      display: none;
+      background: linear-gradient(135deg, var(--earth-dark), var(--earth));
+      border-radius: var(--border-r-lg);
+      padding: 1.5rem;
+      color: #fff;
+    }
+
+    .location-result.visible {
+      display: block;
+      animation: fadeIn 0.4s ease;
+    }
+
+    .location-result .coords {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .location-result .loc-name {
+      color: var(--harvest);
+      font-size: 0.85rem;
+      margin-bottom: 1rem;
+    }
+
+    .region-info {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 1rem;
+    }
+
+    .region-chip {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    .region-chip .label {
+      font-size: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .region-chip .val {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #fff;
+      margin-top: 2px;
+    }
+
+    /* ── BUTTONS ── */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--earth);
+      color: #fff;
+      border: none;
+      padding: 12px 24px;
+      border-radius: var(--border-r-md);
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .btn-primary:hover {
+      background: var(--earth-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(45, 74, 30, 0.3);
+    }
+
+    .btn-primary:disabled {
+      background: #aaa;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-primary .material-symbols-outlined {
+      font-size: 18px;
+    }
+
+    .btn-harvest {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--harvest);
+      color: var(--earth-dark);
+      border: none;
+      padding: 12px 24px;
+      border-radius: var(--border-r-md);
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-harvest:hover {
+      filter: brightness(1.1);
+      transform: translateY(-2px);
+    }
+
+    .btn-green {
+      width: 100%;
+      padding: 13px;
+      background: var(--green-mid);
+      color: #fff;
+      border: none;
+      border-radius: var(--border-r-md);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .btn-green:hover {
+      background: var(--green-dark);
+    }
+
+    .btn-green:disabled {
+      background: var(--border);
+      color: var(--muted);
+      cursor: not-allowed;
+    }
+
+    /* ── AI RECO ── */
+    .ai-reco.hidden {
+      display: none;
+    }
+
+    .ai-loading {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .spinner {
+      width: 48px;
+      height: 48px;
+      border: 4px solid var(--border);
+      border-top-color: var(--leaf);
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .ai-content {
+      display: none;
+    }
+
+    .ai-content.visible {
+      display: block;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .crop-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .crop-card {
+      background: var(--sand);
+      border-radius: var(--border-r-lg);
+      padding: 1.2rem;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: all 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .crop-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: var(--leaf);
+    }
+
+    .crop-card.top::before {
+      background: var(--harvest);
+    }
+
+    .crop-card:hover {
+      border-color: var(--leaf);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(45, 74, 30, 0.15);
+    }
+
+    .crop-card .crop-icon {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    .crop-card .crop-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--earth-dark);
+    }
+
+    .crop-card .crop-season {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin: 4px 0 8px;
+    }
+
+    .crop-card .yield-bar {
+      flex: 1;
+      height: 6px;
+      background: var(--border);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .crop-card .yield-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--leaf), var(--harvest));
+      border-radius: 3px;
+    }
+
+    .crop-card .badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--harvest);
+      color: var(--earth-dark);
+      font-size: 0.6rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 10px;
+      text-transform: uppercase;
+    }
+
+    /* ── PREDICTOR FORM ── */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .form-group label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .range-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .range-row input[type=range] {
+      flex: 1;
+      accent-color: var(--green-mid);
+    }
+
+    .range-val {
+      font-size: 15px;
+      font-weight: 600;
+      min-width: 52px;
+      text-align: right;
+      color: var(--earth-dark);
+    }
+
+    .hint {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .soil-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .soil-btn {
+      padding: 8px 4px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--border-r-md);
+      background: var(--card);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .soil-btn:hover {
+      background: var(--sand);
+    }
+
+    .soil-btn.active {
+      background: var(--green-light);
+      color: var(--green-dark);
+      border-color: var(--green-mid);
+    }
+
+    .soil-icon {
+      font-size: 18px;
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    /* ── PREDICTOR RESULTS ── */
+    .pred-results {
+      display: none;
+      margin-top: 1.5rem;
+    }
+
+    .pred-results.visible {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .results-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+    }
+
+    .results-header h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--earth-dark);
+    }
+
+    .retrain {
+      font-size: 12px;
+      color: var(--muted);
+      cursor: pointer;
+      border: none;
+      background: none;
+      text-decoration: underline;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .meta-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 1rem;
+    }
+
+    .meta-card {
+      background: var(--sand);
+      border-radius: var(--border-r-md);
+      padding: 10px 12px;
+    }
+
+    .meta-card .mk {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 3px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .meta-card .mv {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--earth-dark);
+    }
+
+    .best-crop-card {
+      background: var(--green-light);
+      border: 1.5px solid #97C459;
+      border-radius: var(--border-r-lg);
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .best-crop-card .lbl {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--green-dark);
+      margin-bottom: 4px;
+    }
+
+    .best-crop-card .cname {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--green-deep);
+      font-family: 'Syne', sans-serif;
+    }
+
+    .best-crop-card .score-pill {
+      background: var(--green-deep);
+      color: #C0DD97;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    .warning-box {
+      background: #FAEEDA;
+      border: 1.5px solid #EF9F27;
+      border-radius: var(--border-r-md);
+      padding: 10px 14px;
+      font-size: 13px;
+      color: #633806;
+      margin-bottom: 1rem;
+      display: none;
+    }
+
+    .rank-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 1.25rem;
+    }
+
+    .rank-item {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--border-r-md);
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .rank-num {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      min-width: 20px;
+    }
+
+    .rank-crop {
+      flex: 1;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--earth-dark);
+    }
+
+    .rank-bar-wrap {
+      flex: 2;
+      background: var(--sand);
+      border-radius: 4px;
+      height: 6px;
+      overflow: hidden;
+    }
+
+    .rank-bar {
+      height: 6px;
+      border-radius: 4px;
+      background: var(--green-mid);
+      transition: width 0.6s ease;
+    }
+
+    .rank-score {
+      font-size: 13px;
+      color: var(--muted);
+      min-width: 44px;
+      text-align: right;
+    }
+
+    .suit-badge {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .suit-excellent {
+      background: var(--green-light);
+      color: var(--green-dark);
+    }
+
+    .suit-good {
+      background: #E6F1FB;
+      color: #185FA5;
+    }
+
+    .suit-fair {
+      background: #FAEEDA;
+      color: #854F0B;
+    }
+
+    .suit-poor {
+      background: #FCEBEB;
+      color: #A32D2D;
+    }
+
+    .chart-wrap {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--border-r-lg);
+      padding: 1.25rem;
+      margin-top: 1rem;
+    }
+
+    .chart-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* ── CROP LOOKUP ── */
+    .lookup-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .lookup-input-wrap {
+      position: relative;
+      flex: 1;
+    }
+
+    .lookup-input-wrap input {
+      width: 100%;
+      padding: 10px 14px 10px 36px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--border-r-md);
+      background: var(--sand);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .lookup-input-wrap input:focus {
+      border-color: var(--green-mid);
+    }
+
+    .lookup-input-wrap input::placeholder {
+      color: var(--muted);
+    }
+
+    .lookup-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 16px;
+      pointer-events: none;
+    }
+
+    .lookup-btn {
+      padding: 10px 20px;
+      background: var(--green-mid);
+      color: #fff;
+      border: none;
+      border-radius: var(--border-r-md);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+      white-space: nowrap;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .lookup-btn:hover {
+      background: var(--green-dark);
+    }
+
+    .suggestion-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .chip {
+      padding: 4px 12px;
+      background: var(--sand);
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      font-size: 12px;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .chip:hover {
+      background: var(--green-light);
+      color: var(--green-dark);
+      border-color: var(--green-mid);
+    }
+
+    .lookup-result {
+      display: none;
+      margin-top: 1.25rem;
+      background: linear-gradient(135deg, var(--green-light) 0%, #f6faf0 100%);
+      border: 1.5px solid #97C459;
+      border-radius: var(--border-r-lg);
+      padding: 1.25rem 1.5rem;
+    }
+
+    .lr-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 1rem;
+    }
+
+    .lr-emoji {
+      font-size: 28px;
+    }
+
+    .lr-name {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--green-deep);
+      font-family: 'Syne', sans-serif;
+    }
+
+    .lr-family {
+      font-size: 12px;
+      color: var(--green-dark);
+      margin-top: 2px;
+    }
+
+    .req-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 1rem;
+    }
+
+    .req-card {
+      background: #fff;
+      border-radius: var(--border-r-md);
+      padding: 12px 14px;
+      border: 1.5px solid #C0DD97;
+    }
+
+    .req-card .req-icon {
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+
+    .req-card .req-label {
+      font-size: 11px;
+      color: var(--green-mid);
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    .req-card .req-val {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--green-deep);
+    }
+
+    .req-card .req-range {
+      font-size: 11px;
+      color: #5a8a1f;
+      margin-top: 2px;
+    }
+
+    .lookup-tip {
+      background: #fff;
+      border-radius: var(--border-r-md);
+      padding: 10px 14px;
+      font-size: 13px;
+      color: var(--green-dark);
+      border: 1.5px solid #C0DD97;
+      line-height: 1.5;
+    }
+
+    .apply-btn {
+      margin-top: 1rem;
+      width: 100%;
+      padding: 10px;
+      background: var(--green-deep);
+      color: #C0DD97;
+      border: none;
+      border-radius: var(--border-r-md);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .apply-btn:hover {
+      background: #1a3606;
+    }
+
+    .not-found {
+      display: none;
+      margin-top: 1rem;
+      background: #FAEEDA;
+      border: 1.5px solid #EF9F27;
+      border-radius: var(--border-r-md);
+      padding: 12px 16px;
+      font-size: 13px;
+      color: #633806;
+    }
+
+    /* ── DATA CHARTS ── */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .chart-card-km {
+      background: var(--card);
+      border-radius: var(--border-r-xl);
+      padding: 1.5rem;
+      border: 1.5px solid var(--border);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .chart-card-km h3 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--earth-dark);
+      margin-bottom: 1rem;
+    }
+
+    .bar-chart {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 90px 1fr 55px;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bar-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-align: right;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .bar-track {
+      height: 20px;
+      background: var(--sand);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 4px;
+      transition: width 1s ease;
+      display: flex;
+      align-items: center;
+      padding-left: 6px;
+    }
+
+    .bar-fill span {
+      font-size: 0.6rem;
+      font-weight: 600;
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    .bar-val {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--earth);
+      text-align: right;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .side-card {
+      background: var(--card);
+      border-radius: var(--border-r-xl);
+      padding: 1.5rem;
+      border: 1.5px solid var(--border);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+    }
+
+    .side-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--earth-dark);
+      margin-bottom: 1rem;
+    }
+
+    .season-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .season-tab {
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: 1.5px solid var(--border);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      background: transparent;
+      color: var(--muted);
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .season-tab.active {
+      background: var(--earth);
+      color: #fff;
+      border-color: var(--earth);
+    }
+
+    .season-tab:hover:not(.active) {
+      border-color: var(--leaf);
+      color: var(--leaf);
+    }
+
+    .crop-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .crop-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      background: var(--sand);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .crop-row:hover {
+      background: var(--border);
+    }
+
+    .crop-row .cr-emoji {
+      font-size: 1.2rem;
+      width: 28px;
+      text-align: center;
+    }
+
+    .crop-row .cr-info {
+      flex: 1;
+    }
+
+    .crop-row .cr-info .cr-name {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--earth-dark);
+    }
+
+    .crop-row .cr-info .cr-area {
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    .crop-row .material-symbols-outlined {
+      font-size: 16px;
+      color: var(--muted);
+    }
+
+    .weather-widget {
+      background: linear-gradient(135deg, #1a3a6b 0%, #0d2040 100%);
+      border-radius: var(--border-r-lg);
+      padding: 1.5rem;
+      color: #fff;
+    }
+
+    .weather-widget h3 {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.8rem;
+    }
+
+    .weather-main {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 1rem;
+    }
+
+    .weather-temp {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+    }
+
+    .weather-desc {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .weather-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .w-chip {
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+
+    .w-chip .lbl {
+      font-size: 0.65rem;
+      color: rgba(255, 255, 255, 0.5);
+      text-transform: uppercase;
+    }
+
+    .w-chip .val {
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-top: 2px;
+    }
+
+    /* ── SEARCH ── */
+    .search-bar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 1rem;
+    }
+
+    .search-bar input {
+      flex: 1;
+      padding: 10px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.9rem;
+      background: var(--sand);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-bar input:focus {
+      border-color: var(--leaf);
+    }
+
+    .search-bar button {
+      padding: 10px 16px;
+      background: var(--leaf);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .search-bar button .material-symbols-outlined {
+      font-size: 20px;
+      display: block;
+    }
+
+    /* ── KISANAI CHAT WIDGET ── */
+    .kisan-chat {
+      border-radius: var(--border-r-lg);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      height: 480px;
+      border: 1.5px solid var(--border);
+      box-shadow: 0 4px 20px rgba(45, 74, 30, 0.1);
+    }
+
+    .kisan-chat-header {
+      background: linear-gradient(135deg, var(--green-dark), var(--earth));
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .kc-avatar {
+      width: 40px;
+      height: 40px;
+      background: var(--green-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .kc-header-info {
+      flex: 1;
+    }
+
+    .kc-header-info h4 {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 1px;
+    }
+
+    .kc-header-info p {
+      font-size: 0.7rem;
+      color: rgba(255, 255, 255, 0.65);
+    }
+
+    .kc-status {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+
+    .kc-status-dot {
+      width: 6px;
+      height: 6px;
+      background: #4ade80;
+      border-radius: 50%;
+      animation: pulse-dot 2s infinite;
+    }
+
+    @keyframes pulse-dot {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.4;
+      }
+    }
+
+    .kc-status span {
+      font-size: 0.65rem;
+      color: rgba(255, 255, 255, 0.85);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .kc-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--sand);
+    }
+
+    .kc-messages::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .kc-messages::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .kc-messages::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 2px;
+    }
+
+    .kc-msg {
+      display: flex;
+      gap: 8px;
+      max-width: 92%;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .kc-msg.user {
+      align-self: flex-end;
+      flex-direction: row-reverse;
+    }
+
+    .kc-msg.ai {
+      align-self: flex-start;
+    }
+
+    .kc-msg-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .kc-msg.user .kc-msg-avatar {
+      background: var(--green-mid);
+      color: #fff;
+    }
+
+    .kc-msg.ai .kc-msg-avatar {
+      background: #FAEEDA;
+      color: #633806;
+    }
+
+    .kc-bubble {
+      padding: 9px 13px;
+      border-radius: 12px;
+      font-size: 0.83rem;
+      line-height: 1.55;
+      max-width: 100%;
+    }
+
+    .kc-msg.user .kc-bubble {
+      background: var(--green-dark);
+      color: #EAF3DE;
+      border-bottom-right-radius: 3px;
+    }
+
+    .kc-msg.ai .kc-bubble {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-bottom-left-radius: 3px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+    }
+
+    .kc-typing-bubble {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      border-bottom-left-radius: 3px;
+      padding: 10px 14px;
+      display: flex;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .kc-typing-bubble span {
+      width: 6px;
+      height: 6px;
+      background: var(--green-mid);
+      border-radius: 50%;
+      animation: bounce-dot 1.2s infinite;
+    }
+
+    .kc-typing-bubble span:nth-child(2) {
+      animation-delay: .2s;
+    }
+
+    .kc-typing-bubble span:nth-child(3) {
+      animation-delay: .4s;
+    }
+
+    @keyframes bounce-dot {
+
+      0%,
+      80%,
+      100% {
+        transform: translateY(0);
+      }
+
+      40% {
+        transform: translateY(-5px);
+      }
+    }
+
+    .kc-welcome {
+      text-align: center;
+      padding: 18px 12px;
+      background: #fff;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .kc-welcome-icon {
+      font-size: 32px;
+      margin-bottom: 6px;
+    }
+
+    .kc-welcome h5 {
+      font-family: 'Syne', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--green-deep);
+      margin-bottom: 4px;
+    }
+
+    .kc-welcome p {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .kc-quick-btns {
+      display: flex;
+      gap: 6px;
+      padding: 8px 12px;
+      flex-wrap: wrap;
+      background: #f8f8f0;
+      border-top: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .kc-quick-btn {
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.7rem;
+      padding: 4px 10px;
+      border-radius: 20px;
+      cursor: pointer;
+      transition: all .15s;
+      font-family: 'Space Grotesk', sans-serif;
+      white-space: nowrap;
+    }
+
+    .kc-quick-btn:hover {
+      background: var(--green-light);
+      border-color: var(--green-mid);
+      color: var(--green-dark);
+    }
+
+    .kc-input-area {
+      display: flex;
+      gap: 8px;
+      padding: 10px 12px;
+      border-top: 1.5px solid var(--border);
+      background: #fff;
+      flex-shrink: 0;
+      align-items: flex-end;
+    }
+
+    .kc-textarea {
+      flex: 1;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-size: 0.84rem;
+      font-family: 'Space Grotesk', sans-serif;
+      background: var(--sand);
+      color: var(--text);
+      resize: none;
+      min-height: 38px;
+      max-height: 90px;
+      outline: none;
+      line-height: 1.45;
+      transition: border-color 0.15s;
+    }
+
+    .kc-textarea:focus {
+      border-color: var(--green-mid);
+      box-shadow: 0 0 0 3px rgba(99, 153, 34, .1);
+    }
+
+    .kc-textarea::placeholder {
+      color: var(--muted);
+    }
+
+    .kc-send-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: none;
+      background: var(--green-mid);
+      color: #fff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all .15s;
+      flex-shrink: 0;
+    }
+
+    .kc-send-btn:hover {
+      background: var(--green-dark);
+    }
+
+    .kc-send-btn:disabled {
+      background: var(--border);
+      cursor: not-allowed;
+    }
+
+    .kc-send-btn svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* ── MODAL ── */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      z-index: 500;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-overlay.visible {
+      display: flex;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .modal {
+      background: var(--card);
+      border-radius: 24px;
+      padding: 2rem;
+      max-width: 560px;
+      width: 100%;
+      max-height: 82vh;
+      overflow-y: auto;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.3);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      margin-bottom: 1.5rem;
+    }
+
+    .modal-header h2 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--earth-dark);
+    }
+
+    .modal-close {
+      background: var(--sand);
+      border: none;
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .modal-close .material-symbols-outlined {
+      font-size: 20px;
+    }
+
+    .year-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .year-lbl {
+      font-size: 0.78rem;
+      width: 60px;
+      color: var(--muted);
+    }
+
+    .year-track {
+      flex: 1;
+      height: 24px;
+      background: var(--sand);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .year-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--earth), var(--leaf));
+      border-radius: 4px;
+      transition: width 1.2s ease;
+      display: flex;
+      align-items: center;
+      padding-left: 8px;
+    }
+
+    .year-fill span {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .trend-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .trend-badge.up {
+      background: #e8f5e9;
+      color: var(--success);
+    }
+
+    .trend-badge.down {
+      background: #fff3e0;
+      color: var(--warning);
+    }
+
+    /* ── MSP BANNER ── */
+    .msp-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      background: #fff8e1;
+      border-radius: 10px;
+      border: 1.5px solid var(--harvest);
+      font-size: 0.82rem;
+    }
+
+    .msp-banner span:last-child {
+      font-weight: 700;
+      color: var(--soil);
+    }
+
+    /* ── ANIMS ── */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .loading-dots span {
+      animation: blink 1.2s infinite;
+    }
+
+    .loading-dots span:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .loading-dots span:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    @keyframes blink {
+
+      0%,
+      80%,
+      100% {
+        opacity: 0.2;
+      }
+
+      40% {
+        opacity: 1;
+      }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media(max-width:960px) {
+      .main {
+        grid-template-columns: 1fr;
+      }
+
+      .charts-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .geo-content {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        grid-column: 1;
+      }
+
+      nav .nav-links {
+        display: none;
+      }
+    }
+
+    @media(max-width:600px) {
+      .hero {
+        padding: 2rem 1rem 1.5rem;
+      }
+
+      .main {
+        padding: 1rem;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .meta-row {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .soil-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .best-crop-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+
+      .req-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-brand">
+      <div class="logo">🌾 KisanMitra</div>
+      <div class="sub">किसान मित्र · Smart Farmer Dashboard</div>
+    </div>
+    <div class="nav-links">
+      <a href="#geoSection">Location</a>
+      <a href="#geoSection">Chat</a>
+      <a href="#predictSection">Predict</a>
+      <a href="#lookupSection">Lookup</a>
+      <a href="#chartsSection">Trends</a>
+    </div>
+    <div class="location-pill" onclick="scrollToGeo()">
+      <span class="material-symbols-outlined">location_on</span>
+      <span id="navLocText">Detect My Location</span>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-inner">
+      <h1>Smart Farming <span>Intelligence</span><br />for Every Kisan</h1>
+      <p>Geo-aware AI recommendations + soil-based crop prediction + live weather — backed by All-India agricultural
+        data across 20+ crops and 5 seasons.</p>
+      <div class="hero-stats">
+        <div class="stat-chip">
+          <div class="val">20+</div>
+          <div class="lbl">Crops Tracked</div>
+        </div>
+        <div class="stat-chip">
+          <div class="val">5 Yrs</div>
+          <div class="lbl">Historical Data</div>
+        </div>
+        <div class="stat-chip">
+          <div class="val">AI</div>
+          <div class="lbl">Geo Advisory</div>
+        </div>
+        <div class="stat-chip">
+          <div class="val">R²=0.9998</div>
+          <div class="lbl">Model Accuracy</div>
+        </div>
+        <div class="stat-chip">
+          <div class="val">Live</div>
+          <div class="lbl">Weather Feed</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="main">
+
+    <!-- ══════════════ 1. GEO PANEL ══════════════ -->
+    <div class="panel full" id="geoSection">
+      <div class="section-header">
+        <span class="material-symbols-outlined">my_location</span>
+        <h2>Location-Based Crop Advisor</h2>
+        <span class="section-tag">Step 1</span>
+      </div>
+      <div class="geo-content">
+        <!-- Left: detect / result -->
+        <div>
+          <div class="geo-box" id="geoBox">
+            <div class="icon-wrap"><span class="material-symbols-outlined">agriculture</span></div>
+            <h3>Detect Your Farm Location</h3>
+            <p>Share your GPS coordinates to get personalized crop recommendations matched to your agro-climatic zone,
+              soil type, and 5-year yield history.</p>
+            <button class="btn-primary" id="detectBtn" onclick="getLocation()">
+              <span class="material-symbols-outlined">gps_fixed</span>Detect Location
+            </button>
+          </div>
+          <div class="location-result" id="locationResult">
+            <div class="coords" id="coordsText">—</div>
+            <div class="loc-name" id="locName">Detecting address…</div>
+            <div class="region-info">
+              <div class="region-chip">
+                <div class="label">Zone</div>
+                <div class="val" id="zoneText">—</div>
+              </div>
+              <div class="region-chip">
+                <div class="label">Climate</div>
+                <div class="val" id="climateText">—</div>
+              </div>
+              <div class="region-chip">
+                <div class="label">Best Season</div>
+                <div class="val" id="bestSeason">—</div>
+              </div>
+              <div class="region-chip">
+                <div class="label">Soil Type</div>
+                <div class="val" id="soilType">—</div>
+              </div>
+            </div>
+            <button class="btn-harvest" onclick="getAIRecommendations()">
+              <span class="material-symbols-outlined">psychology</span>Get AI Crop Recommendations
+            </button>
+          </div>
+        </div>
+        <!-- Right: KisanAI upgraded chat widget -->
+        <div>
+          <div class="kisan-chat" id="kisanChat">
+            <!-- Header -->
+            <div class="kisan-chat-header">
+              <div class="kc-avatar">🌾</div>
+              <div class="kc-header-info">
+                <h4>KisanAI — Farm Assistant</h4>
+                <p>Crops · Soil · Pests · Weather · Govt. Schemes</p>
+              </div>
+              <div class="kc-status">
+                <div class="kc-status-dot"></div>
+                <span>AI Live</span>
+              </div>
+            </div>
+
+            <!-- Messages -->
+            <div class="kc-messages" id="kcMessages">
+              <div class="kc-welcome">
+                <div class="kc-welcome-icon">🌱</div>
+                <h5>Namaste, Kisan!</h5>
+                <p>Ask me anything — crops, soil health, pest control, irrigation, market prices, or govt. schemes. I'm
+                  here to help you grow better.</p>
+              </div>
+            </div>
+
+            <!-- Quick action buttons -->
+            <div class="kc-quick-btns" id="kcQuickBtns">
+              <button class="kc-quick-btn" onclick="kcQuickAsk('Best crops for this season?')">🌾 Best crops</button>
+              <button class="kc-quick-btn" onclick="kcQuickAsk('How to identify and treat crop diseases?')">🦠 Crop
+                diseases</button>
+              <button class="kc-quick-btn" onclick="kcQuickAsk('How to improve soil fertility naturally?')">🌱 Soil
+                fertility</button>
+              <button class="kc-quick-btn"
+                onclick="kcQuickAsk('What government schemes are available for farmers in India?')">🏛️ Govt.
+                schemes</button>
+              <button class="kc-quick-btn" onclick="kcQuickAsk('Tips for water-efficient irrigation?')">💧 Irrigation
+                tips</button>
+              <button class="kc-quick-btn" onclick="kcQuickAsk('Current MSP rates for major crops?')">₹ MSP
+                rates</button>
+            </div>
+
+            <!-- Input -->
+            <div class="kc-input-area">
+              <textarea class="kc-textarea" id="kcInput" placeholder="Ask about your farm, crops, soil, pests…"
+                rows="1"></textarea>
+              <button class="kc-send-btn" id="kcSendBtn" onclick="kcSend()">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+                  stroke-linejoin="round">
+                  <line x1="22" y1="2" x2="11" y2="13"></line>
+                  <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════ 2. AI GEO RECOMMENDATIONS ══════════════ -->
+    <div class="panel full ai-reco hidden" id="aiRecoSection">
+      <div class="section-header">
+        <span class="material-symbols-outlined">eco</span>
+        <h2>Recommended Crops for Your Region</h2>
+        <span class="section-tag">AI-Powered</span>
+      </div>
+      <div class="ai-loading" id="aiLoading">
+        <div class="spinner"></div>
+        <p class="loading-dots" style="color:var(--muted);font-size:0.9rem;">Analysing location &amp; agricultural
+          records<span>.</span><span>.</span><span>.</span></p>
+      </div>
+      <div class="ai-content" id="aiContent">
+        <div id="recoIntro"
+          style="background:var(--sand);border-radius:12px;padding:1rem;font-size:0.88rem;color:var(--muted);line-height:1.6;margin-bottom:1rem;">
+        </div>
+        <div class="crop-grid" id="cropGrid"></div>
+      </div>
+    </div>
+
+    <!-- ══════════════ 3. SOIL-BASED CROP PREDICTOR ══════════════ -->
+    <div class="panel full" id="predictSection">
+      <div class="section-header">
+        <span class="material-symbols-outlined">science</span>
+        <h2>Soil-Based Crop Predictor</h2>
+        <span class="section-tag">Step 2</span>
+      </div>
+      <p style="font-size:0.85rem;color:var(--muted);margin-bottom:1.5rem;">Enter your farm conditions to get a
+        suitability-ranked crop recommendation. Use the Crop Lookup below to auto-fill conditions.</p>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label>🌡️ Temperature (°C)</label>
+          <div class="range-row">
+            <input type="range" id="temp" min="20" max="40" value="30" step="1"
+              oninput="document.getElementById('temp-val').textContent=this.value+'°C'">
+            <span class="range-val" id="temp-val">30°C</span>
+          </div>
+          <span class="hint">Range: 20–40°C</span>
+        </div>
+        <div class="form-group">
+          <label>🌫️ Humidity (%)</label>
+          <div class="range-row">
+            <input type="range" id="humidity" min="40" max="80" value="60" step="1"
+              oninput="document.getElementById('humidity-val').textContent=this.value+'%'">
+            <span class="range-val" id="humidity-val">60%</span>
+          </div>
+          <span class="hint">Range: 40–80%</span>
+        </div>
+        <div class="form-group">
+          <label>💧 Soil Moisture (%)</label>
+          <div class="range-row">
+            <input type="range" id="moisture" min="20" max="70" value="45" step="1"
+              oninput="document.getElementById('moisture-val').textContent=this.value+'%'">
+            <span class="range-val" id="moisture-val">45%</span>
+          </div>
+          <span class="hint">Range: 20–70%</span>
+        </div>
+        <div class="form-group">
+          <label>⬛ Soil Type</label>
+          <div class="soil-grid">
+            <button class="soil-btn active" data-soil="Black"><span class="soil-icon">⬛</span>Black</button>
+            <button class="soil-btn" data-soil="Clayey"><span class="soil-icon">🟤</span>Clayey</button>
+            <button class="soil-btn" data-soil="Loamy"><span class="soil-icon">🟫</span>Loamy</button>
+            <button class="soil-btn" data-soil="Red"><span class="soil-icon">🔴</span>Red</button>
+            <button class="soil-btn" data-soil="Sandy"><span class="soil-icon">🟡</span>Sandy</button>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn-green" id="predict-btn" onclick="runPrediction()" style="margin-top:1.25rem;">
+        🔬 Analyse &amp; Recommend Crops
+      </button>
+
+      <div id="pred-loading" style="display:none;text-align:center;padding:1.5rem;color:var(--muted);font-size:14px;">
+        <div class="loading-dots">Analysing conditions<span>.</span><span>.</span><span>.</span></div>
+      </div>
+
+      <div class="pred-results" id="pred-results">
+        <div class="results-header">
+          <h3>Results for <span id="r-soil"></span> Soil</h3>
+          <button class="retrain" onclick="document.getElementById('pred-results').classList.remove('visible')">Change
+            conditions</button>
+        </div>
+        <div class="meta-row">
+          <div class="meta-card">
+            <div class="mk">Temperature</div>
+            <div class="mv" id="r-temp">—</div>
+          </div>
+          <div class="meta-card">
+            <div class="mk">Humidity</div>
+            <div class="mv" id="r-hum">—</div>
+          </div>
+          <div class="meta-card">
+            <div class="mk">Moisture</div>
+            <div class="mv" id="r-moi">—</div>
+          </div>
+          <div class="meta-card">
+            <div class="mk">Model Accuracy</div>
+            <div class="mv">R² 0.9998</div>
+          </div>
+        </div>
+        <div class="best-crop-card">
+          <div>
+            <div class="lbl">Best crop for your conditions</div>
+            <div class="cname" id="best-crop-name">—</div>
+          </div>
+          <div class="score-pill" id="best-score-pill">Score —</div>
+        </div>
+        <div class="warning-box" id="warning-box"></div>
+        <div class="rank-list" id="rank-list"></div>
+        <div class="chart-wrap">
+          <div class="chart-title">Suitability scores — top 5 crops</div>
+          <div style="position:relative;height:200px;">
+            <canvas id="bar-chart" role="img" aria-label="Suitability bar chart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ══════════════ 4. CROP REQUIREMENTS LOOKUP ══════════════ -->
+    <div class="panel full" id="lookupSection">
+      <div class="section-header">
+        <span class="material-symbols-outlined">search</span>
+        <h2>Crop Requirements Lookup</h2>
+        <span class="section-tag">Step 3 — Optional</span>
+      </div>
+      <p style="font-size:0.85rem;color:var(--muted);margin-bottom:1rem;">Search any crop to find its ideal soil,
+        moisture &amp; humidity — then auto-apply to the predictor above.</p>
+      <div class="lookup-row">
+        <div class="lookup-input-wrap">
+          <span class="lookup-icon">🌾</span>
+          <input type="text" id="lookup-input" placeholder="e.g. Rice, Wheat, Cotton, Soybean…" autocomplete="off">
+        </div>
+        <button class="lookup-btn" id="lookup-btn">Look Up</button>
+      </div>
+      <div class="suggestion-chips" id="suggestion-chips"></div>
+      <div class="lookup-result" id="lookup-result">
+        <div class="lr-header">
+          <span class="lr-emoji" id="lr-emoji">🌾</span>
+          <div>
+            <div class="lr-name" id="lr-name">—</div>
+            <div class="lr-family" id="lr-family">—</div>
+          </div>
+        </div>
+        <div class="req-grid">
+          <div class="req-card">
+            <div class="req-icon">⬛</div>
+            <div class="req-label">Ideal Soil</div>
+            <div class="req-val" id="lr-soil">—</div>
+            <div class="req-range" id="lr-soil-alt">—</div>
+          </div>
+          <div class="req-card">
+            <div class="req-icon">💧</div>
+            <div class="req-label">Soil Moisture</div>
+            <div class="req-val" id="lr-moisture">—</div>
+            <div class="req-range" id="lr-moisture-range">—</div>
+          </div>
+          <div class="req-card">
+            <div class="req-icon">🌫️</div>
+            <div class="req-label">Humidity</div>
+            <div class="req-val" id="lr-humidity">—</div>
+            <div class="req-range" id="lr-humidity-range">—</div>
+          </div>
+        </div>
+        <div class="lookup-tip" id="lr-tip">—</div>
+        <button class="apply-btn" id="apply-factors-btn">⬆ Apply these conditions to the Predictor above</button>
+      </div>
+      <div class="not-found" id="lookup-not-found">
+        ❌ Crop not found. Try: <span id="lnf-suggest"></span>. Check spelling or try a common name.
+      </div>
+    </div>
+
+    <!-- ══════════════ 5. DATA CHARTS ══════════════ -->
+    <div class="charts-grid" id="chartsSection" style="grid-column:1;">
+      <div class="chart-card-km">
+        <h3>📊 Top Crops by Area (Lakh Ha) — 2025-26</h3>
+        <div class="bar-chart" id="areaChart"></div>
+      </div>
+      <div class="chart-card-km">
+        <h3>🌾 Top Crops by Yield (Kg/Ha) — 2025-26</h3>
+        <div class="bar-chart" id="yieldChart"></div>
+      </div>
+      <div class="chart-card-km">
+        <h3>📦 Production Trends (Lakh MT)</h3>
+        <div class="bar-chart" id="prodChart"></div>
+      </div>
+      <div class="chart-card-km">
+        <h3>🔍 Search Crop Data</h3>
+        <div class="search-bar">
+          <input type="text" id="searchInput" placeholder="Search any crop…" oninput="filterCrops()" />
+          <button onclick="filterCrops()"><span class="material-symbols-outlined">search</span></button>
+        </div>
+        <div class="crop-list" id="searchResults"></div>
+      </div>
+    </div>
+
+    <!-- ══════════════ SIDEBAR ══════════════ -->
+    <div class="sidebar">
+      <div class="side-card">
+        <h3>🌤️ Sowing Season Guide</h3>
+        <div class="season-tabs">
+          <button class="season-tab active" onclick="filterSeason('Kharif',this)">Kharif</button>
+          <button class="season-tab" onclick="filterSeason('Rabi',this)">Rabi</button>
+          <button class="season-tab" onclick="filterSeason('Summer',this)">Summer</button>
+          <button class="season-tab" onclick="filterSeason('Total',this)">All</button>
+        </div>
+        <div class="crop-list" id="seasonList"></div>
+      </div>
+
+      <div class="weather-widget">
+        <h3>Current Field Conditions</h3>
+        <div class="weather-main">
+          <div class="weather-temp" id="wTemp">—°</div>
+          <div>
+            <div id="wCond" style="font-weight:600;">Enable location</div>
+            <div class="weather-desc" id="wLoc">for live weather</div>
+          </div>
+        </div>
+        <div class="weather-grid">
+          <div class="w-chip">
+            <div class="lbl">Humidity</div>
+            <div class="val" id="wHumid">—</div>
+          </div>
+          <div class="w-chip">
+            <div class="lbl">Wind</div>
+            <div class="val" id="wWind">—</div>
+          </div>
+          <div class="w-chip">
+            <div class="lbl">Visibility</div>
+            <div class="val" id="wVis">—</div>
+          </div>
+          <div class="w-chip">
+            <div class="lbl">Best For</div>
+            <div class="val" id="wCrop">—</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="side-card">
+        <h3>📅 Season Calendar 2025</h3>
+        <div style="display:flex;flex-direction:column;gap:8px;font-size:0.82rem;">
+          <div style="display:flex;justify-content:space-between;padding:8px;background:var(--sand);border-radius:8px;">
+            <span>☔ Kharif Sowing</span><span style="font-weight:600;color:var(--earth);">Jun – Jul</span></div>
+          <div style="display:flex;justify-content:space-between;padding:8px;background:var(--sand);border-radius:8px;">
+            <span>☔ Kharif Harvest</span><span style="font-weight:600;color:var(--soil);">Oct – Nov</span></div>
+          <div style="display:flex;justify-content:space-between;padding:8px;background:var(--sand);border-radius:8px;">
+            <span>❄️ Rabi Sowing</span><span style="font-weight:600;color:var(--earth);">Oct – Dec</span></div>
+          <div style="display:flex;justify-content:space-between;padding:8px;background:var(--sand);border-radius:8px;">
+            <span>❄️ Rabi Harvest</span><span style="font-weight:600;color:var(--soil);">Mar – Apr</span></div>
+          <div class="msp-banner"><span>⚠️ MSP Rice 2025</span><span>₹2,369/Qt</span></div>
+          <div class="msp-banner"><span>⚠️ MSP Wheat 2025</span><span>₹2,275/Qt</span></div>
+        </div>
+      </div>
+
+      <div class="side-card">
+        <h3>🧪 Quick Soil Facts</h3>
+        <div style="display:flex;flex-direction:column;gap:8px;font-size:0.8rem;">
+          <div style="padding:8px;background:var(--sand);border-radius:8px;"><strong>⬛ Black (Regur)</strong> — Cotton,
+            Oil seeds, Soybean. High water retention.</div>
+          <div style="padding:8px;background:var(--sand);border-radius:8px;"><strong>🟤 Clayey</strong> — Wheat, Paddy,
+            Sugarcane. Holds nutrients well.</div>
+          <div style="padding:8px;background:var(--sand);border-radius:8px;"><strong>🟫 Loamy</strong> — Groundnuts,
+            Maize, Paddy. Most fertile type.</div>
+          <div style="padding:8px;background:var(--sand);border-radius:8px;"><strong>🔴 Red</strong> — Tobacco, Barley,
+            Groundnuts. Low water retention.</div>
+          <div style="padding:8px;background:var(--sand);border-radius:8px;"><strong>🟡 Sandy</strong> — Millets, Bajra.
+            Best for drought-tolerant crops.</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end .main -->
+
+  <!-- CROP DETAIL MODAL -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <div id="modalEmoji" style="font-size:2rem;"></div>
+          <h2 id="modalTitle">—</h2>
+          <div id="modalSeason" style="font-size:0.8rem;color:var(--muted);margin-top:4px;"></div>
+        </div>
+        <button class="modal-close" onclick="closeModal()"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1rem;" id="modalBadges"></div>
+        <h4
+          style="font-family:'Syne',sans-serif;margin-bottom:0.5rem;font-size:0.85rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em;">
+          Production Trend (Lakh MT)</h4>
+        <div id="modalChart"></div>
+        <div style="margin-top:1.2rem;font-size:0.85rem;color:var(--muted);line-height:1.6;" id="modalDesc"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ═══════════════════════════════════════════════
+    //  CROP DATABASE
+    // ═══════════════════════════════════════════════
+    const CROP_DATA = [
+      { name: "Rice", emoji: "🍚", seasons: { Kharif: { area: 445.64, prod: 1239.28, yield: 2781 }, Rabi: { area: 45.89, prod: 167.2, yield: 3644 }, Total: { area: 491.52, prod: 1406.48, yield: 2861 } }, trend: [1294.71, 1357.55, 1378.25, 1501.84, 1406.48], zone: "Eastern, NE, Delta", desc: "Paddy rice is the backbone of Indian agriculture. Best grown in areas with high rainfall (1000–2000 mm) or irrigation. Kharif is the primary season." },
+      { name: "Wheat", emoji: "🌾", seasons: { Rabi: { area: 334.55, prod: 1202.1, yield: 3593 }, Total: { area: 334.55, prod: 1202.1, yield: 3593 } }, trend: [1077.42, 1105.54, 1132.92, 1179.45, 1202.1], zone: "North, NW India", desc: "Wheat thrives in cool dry conditions. Primarily grown in Punjab, Haryana, UP. India's largest Rabi crop with high MSP support." },
+      { name: "Maize", emoji: "🌽", seasons: { Kharif: { area: 98.18, prod: 302.47, yield: 3081 }, Rabi: { area: 30.18, prod: 159.03, yield: 5270 }, Total: { area: 128.35, prod: 461.49, yield: 3595 } }, trend: [337.3, 380.85, 376.65, 434.09, 461.49], zone: "Pan-India", desc: "Maize is a versatile crop grown in all seasons. High Rabi yield. Used for food, feed and ethanol." },
+      { name: "Jowar", emoji: "🌾", seasons: { Total: { area: 38.01, prod: 44.61, yield: 1173 } }, trend: [35, 38, 40, 42, 44.61], zone: "Deccan, Maharashtra", desc: "Drought-tolerant sorghum. Key food crop in semi-arid regions. Grown for grain and fodder." },
+      { name: "Bajra", emoji: "🫘", seasons: { Total: { area: 68.41, prod: 96.79, yield: 1415 } }, trend: [88, 90, 92, 94, 96.79], zone: "Rajasthan, Gujarat, Haryana", desc: "Pearl millet — most drought-tolerant cereal. Thrives in sandy soils and arid climate." },
+      { name: "Ragi", emoji: "🟤", seasons: { Total: { area: 12.18, prod: 18.11, yield: 1488 } }, trend: [15, 16, 17, 18, 18.11], zone: "Karnataka, TN, Andhra", desc: "Finger millet — highly nutritious and drought-resistant. Important food in Karnataka and Tamil Nadu." },
+      { name: "Groundnut", emoji: "🥜", seasons: { Total: { area: 57.05, prod: 128.89, yield: 2260 } }, trend: [101.35, 110, 115, 120, 128.89], zone: "Gujarat, AP, Tamil Nadu", desc: "India's top oilseed. Requires well-drained sandy loam. High oil content (48%)." },
+      { name: "Soybean", emoji: "🫛", seasons: { Total: { area: 121.47, prod: 124.92, yield: 1028 } }, trend: [129.87, 132, 130, 126, 124.92], zone: "MP, Maharashtra, Rajasthan", desc: "Primary oilseed in Kharif. Madhya Pradesh is the soybean belt. Needs moderate rainfall (600–900mm)." },
+      { name: "Rapeseed & Mustard", emoji: "🌼", seasons: { Rabi: { area: 79.91, prod: 116.38, yield: 1456 }, Total: { area: 79.91, prod: 116.38, yield: 1456 } }, trend: [119.63, 122, 120, 118, 116.38], zone: "Rajasthan, UP, Haryana", desc: "Major Rabi oilseed. Cool winters essential. Used for edible oil and biofuel." },
+      { name: "Sugarcane", emoji: "🎋", seasons: { Total: { area: 51.75, prod: 44940, yield: 85495 } }, trend: [4394, 4500, 4600, 4700, 4500], zone: "UP, Maharashtra, Karnataka", desc: "Highest yield crop by weight. Year-round crop (9–18 months). Uttar Pradesh is the largest producer." },
+      { name: "Cotton", emoji: "🌸", seasons: { Total: { area: 123.72, prod: 316.26, yield: 431 } }, trend: [311.18, 305, 310, 313, 316.26], zone: "Gujarat, AP, Maharashtra", desc: "India's cash crop. Black cotton soil (vertisols) is ideal. Gujarat leads. Requires 6–8 months." },
+      { name: "Tur (Arhar)", emoji: "🫛", seasons: { Total: { area: 49, prod: 38.22, yield: 780 } }, trend: [42.2, 38, 40, 37, 38.22], zone: "Maharashtra, Karnataka, UP", desc: "Pigeon pea — key pulse crop. Drought-tolerant. Mixed cropping with cereals common." },
+      { name: "Gram (Chickpea)", emoji: "🥙", seasons: { Rabi: { area: 107.4, prod: 132.94, yield: 1238 }, Total: { area: 107.4, prod: 132.94, yield: 1238 } }, trend: [135.44, 130, 128, 132, 132.94], zone: "MP, Rajasthan, UP", desc: "India's largest pulse crop by area. Cool dry Rabi season. Excellent soil nitrogen fixer." },
+      { name: "Jute", emoji: "🌿", seasons: { Total: { area: 6.29, prod: 100.05, yield: 2819 } }, trend: [97.62, 99, 100, 100, 100.05], zone: "West Bengal, Bihar, Assam", desc: "Golden fibre of India. Requires humid tropical climate. West Bengal produces 80%+ of India's jute." },
+    ];
+    const SEASON_EMOJIS = { Kharif: '☔', Rabi: '❄️', Summer: '☀️', Total: '📊' };
+
+    // ═══════════════════════════════════════════════
+    //  ZONE / CLIMATE DATA
+    // ═══════════════════════════════════════════════
+    const ZONE_CLIMATE = {
+      north: { zone: "Northern", climate: "Semi-Arid", bestSeason: "Rabi", soil: "Alluvial", crops: ["Wheat", "Gram (Chickpea)", "Rapeseed & Mustard", "Maize", "Sugarcane"] },
+      northwest: { zone: "North-West", climate: "Arid", bestSeason: "Rabi", soil: "Sandy Loam", crops: ["Bajra", "Wheat", "Rapeseed & Mustard", "Gram (Chickpea)", "Cotton"] },
+      east: { zone: "Eastern", climate: "Humid Subtropical", bestSeason: "Kharif", soil: "Alluvial", crops: ["Rice", "Jute", "Maize", "Tur (Arhar)", "Ragi"] },
+      northeast: { zone: "North-East", climate: "Humid Tropical", bestSeason: "Kharif", soil: "Laterite", crops: ["Rice", "Jute", "Maize", "Ragi", "Soybean"] },
+      west: { zone: "Western", climate: "Semi-Arid", bestSeason: "Kharif", soil: "Black Cotton", crops: ["Cotton", "Soybean", "Groundnut", "Bajra", "Jowar"] },
+      central: { zone: "Central", climate: "Sub-Humid", bestSeason: "Kharif", soil: "Black/Red", crops: ["Soybean", "Cotton", "Jowar", "Tur (Arhar)", "Maize"] },
+      south: { zone: "Southern", climate: "Tropical", bestSeason: "Kharif", soil: "Red Laterite", crops: ["Rice", "Groundnut", "Ragi", "Cotton", "Maize"] },
+      default: { zone: "Pan-India", climate: "Varied", bestSeason: "Kharif", soil: "Mixed", crops: ["Rice", "Wheat", "Maize", "Groundnut", "Soybean"] }
+    };
+
+    function getIndiaZone(lat, lon) {
+      if (lat > 28 && lon < 77) return 'northwest';
+      if (lat > 26 && lon > 77 && lon < 84) return 'north';
+      if (lat > 22 && lon > 84) return 'east';
+      if (lat > 24 && lon > 89) return 'northeast';
+      if (lon < 75 && lat < 26) return 'west';
+      if (lat > 18 && lat < 26 && lon > 74 && lon < 82) return 'central';
+      if (lat < 18) return 'south';
+      return 'default';
+    }
+
+    // ═══════════════════════════════════════════════
+    //  GEO LOCATION (improved from .java file)
+    // ═══════════════════════════════════════════════
+    let userLat = null, userLon = null, userZone = null;
+    function scrollToGeo() { document.getElementById('geoSection').scrollIntoView({ behavior: 'smooth' }); }
+
+    function getLocation() {
+      const geoBox = document.getElementById('geoBox');
+      const locationResult = document.getElementById('locationResult');
+      const btn = document.getElementById('detectBtn');
+      if (!navigator.geolocation) { alert("Geolocation is not supported by your browser."); return; }
+      btn.innerHTML = '<span class="material-symbols-outlined">hourglass_empty</span> Accessing GPS…';
+      btn.disabled = true;
+      navigator.geolocation.getCurrentPosition(
+        async (position) => {
+          userLat = position.coords.latitude;
+          userLon = position.coords.longitude;
+          document.getElementById('coordsText').textContent = `${userLat.toFixed(4)}°N, ${userLon.toFixed(4)}°E`;
+          document.getElementById('navLocText').textContent = `${userLat.toFixed(2)}°N, ${userLon.toFixed(2)}°E`;
+          userZone = getIndiaZone(userLat, userLon);
+          const z = ZONE_CLIMATE[userZone] || ZONE_CLIMATE.default;
+          document.getElementById('zoneText').textContent = z.zone;
+          document.getElementById('climateText').textContent = z.climate;
+          document.getElementById('bestSeason').textContent = z.bestSeason;
+          document.getElementById('soilType').textContent = z.soil;
+          // Auto-select matching soil type in predictor
+          autoSelectSoil(z.soil);
+          geoBox.style.display = 'none';
+          locationResult.classList.add('visible');
+          reverseGeocode(userLat, userLon);
+          fetchWeather(userLat, userLon);
+        },
+        (error) => {
+          btn.innerHTML = '<span class="material-symbols-outlined">gps_fixed</span> Detect Location';
+          btn.disabled = false;
+          const msgs = { 1: "Please allow location access in your browser settings.", 2: "Location information is unavailable.", 3: "Location request timed out." };
+          alert(msgs[error.code] || "An unknown error occurred.");
+        },
+        { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+      );
+    }
+
+    async function reverseGeocode(lat, lon) {
+      try {
+        const r = await fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json`);
+        const d = await r.json();
+        const a = d.address;
+        const loc = [a.village || a.suburb || a.town || a.city || '', a.district || a.county || '', a.state || '', a.country || ''].filter(Boolean).join(', ');
+        document.getElementById('locName').textContent = loc || 'India';
+        document.getElementById('wLoc').textContent = loc || 'Your Farm';
+      } catch {
+        document.getElementById('locName').textContent = 'Location Detected';
+      }
+    }
+
+    async function fetchWeather(lat, lon) {
+      try {
+        const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,visibility,weathercode&wind_speed_unit=kmh`);
+        const d = await r.json();
+        const c = d.current;
+        document.getElementById('wTemp').textContent = Math.round(c.temperature_2m) + '°C';
+        document.getElementById('wHumid').textContent = c.relative_humidity_2m + '%';
+        document.getElementById('wWind').textContent = Math.round(c.wind_speed_10m) + ' km/h';
+        document.getElementById('wVis').textContent = c.visibility > 1000 ? Math.round(c.visibility / 1000) + ' km' : c.visibility + 'm';
+        const wMap = { 0: 'Clear ☀️', 1: 'Mostly Clear 🌤️', 2: 'Partly Cloudy ⛅', 3: 'Overcast ☁️', 45: 'Foggy 🌫️', 51: 'Drizzle 🌦️', 61: 'Rain 🌧️', 80: 'Showers 🌦️', 95: 'Thunderstorm ⛈️' };
+        document.getElementById('wCond').textContent = wMap[c.weathercode] || wMap[Math.floor(c.weathercode / 10) * 10] || 'Variable';
+        // Auto-fill humidity slider from live weather
+        const liveHumid = Math.min(80, Math.max(40, c.relative_humidity_2m));
+        document.getElementById('humidity').value = liveHumid;
+        document.getElementById('humidity-val').textContent = liveHumid + '%';
+        const t = c.temperature_2m, h = c.relative_humidity_2m;
+        document.getElementById('wCrop').textContent = t > 28 && h > 60 ? 'Rice / Jute' : t > 20 ? 'Maize / Cotton' : 'Wheat / Gram';
+      } catch {
+        document.getElementById('wTemp').textContent = '—';
+        document.getElementById('wCond').textContent = 'Unavailable';
+      }
+    }
+
+    function autoSelectSoil(soilZone) {
+      const map = { 'Alluvial': 'Loamy', 'Sandy Loam': 'Sandy', 'Black Cotton': 'Black', 'Black/Red': 'Black', 'Red Laterite': 'Red', 'Laterite': 'Red', 'Mixed': 'Loamy' };
+      const target = map[soilZone] || 'Black';
+      document.querySelectorAll('.soil-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.soil === target);
+      });
+      selectedSoil = target;
+    }
+
+    // ═══════════════════════════════════════════════
+    //  AI GEO RECOMMENDATIONS
+    // ═══════════════════════════════════════════════
+    const BROWSER_AI_ENDPOINTS = [
+      prompt => `https://text.pollinations.ai/${encodeURIComponent(prompt)}`,
+      prompt => `https://gen.pollinations.ai/text/${encodeURIComponent(prompt)}`
+    ];
+
+    async function requestBrowserAI(prompt) {
+      let lastError = new Error('AI service is unavailable.');
+      for (const makeUrl of BROWSER_AI_ENDPOINTS) {
+        try {
+          const res = await fetch(makeUrl(prompt), { cache: 'no-store' });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const text = (await res.text()).trim();
+          if (text) return text;
+        } catch (err) {
+          lastError = err;
+        }
+      }
+      throw lastError;
+    }
+
+    function cleanAIResponse(text) {
+      return (text || '').replace(/```json|```/gi, '').trim();
+    }
+
+    function extractFirstJsonObject(text) {
+      const clean = cleanAIResponse(text);
+      const start = clean.indexOf('{');
+      const end = clean.lastIndexOf('}');
+      if (start === -1 || end === -1 || end <= start) throw new Error('AI did not return valid JSON.');
+      return JSON.parse(clean.slice(start, end + 1));
+    }
+
+    function buildChatPrompt(systemPrompt, history) {
+      const turns = history.slice(-6).map(item => {
+        const speaker = item.role === 'assistant' ? 'Assistant' : 'Farmer';
+        const content = (item.content || '').slice(0, 280);
+        return `${speaker}: ${content}`;
+      }).join('\n');
+      return `${systemPrompt}\n\nConversation:\n${turns}\nAssistant:`;
+    }
+
+    async function getAIRecommendations() {
+      const section = document.getElementById('aiRecoSection');
+      section.classList.remove('hidden');
+      document.getElementById('aiLoading').style.display = 'flex';
+      document.getElementById('aiContent').classList.remove('visible');
+      section.scrollIntoView({ behavior: 'smooth' });
+      const z = ZONE_CLIMATE[userZone || 'default'];
+      const locName = document.getElementById('locName').textContent;
+      const prompt = `You are an expert agricultural advisor for India. A farmer is at coordinates ${userLat?.toFixed(4) || 'unknown'}°N, ${userLon?.toFixed(4) || 'unknown'}°E near ${locName}. Region: ${z.zone} zone, ${z.climate} climate, ${z.soil} soil, best season: ${z.bestSeason}.\n\nBased on All-India agricultural data (2021-26), recommend top 6 crops for mass production in this region. Be practical and concise.\n\nRespond ONLY with JSON (no markdown):\n{"overview":"2 sentence overview","crops":[{"name":"Crop","emoji":"🌾","score":92,"why":"reason","yield":"expected Kg/Ha","tips":"key tip","season":"Kharif/Rabi/Both"}]}`;
+      try {
+        const text = await requestBrowserAI(prompt);
+        renderRecommendations(extractFirstJsonObject(text));
+      } catch {
+        const fallback = { overview: `Your region in ${locName || 'India'} is in the ${z.zone} agro-climatic zone with ${z.climate} climate. The ${z.soil} soil and ${z.bestSeason} season make it well-suited for the crops listed below.`, crops: z.crops.slice(0, 6).map((cn, i) => { const c = CROP_DATA.find(x => x.name === cn) || { name: cn, emoji: '🌾', desc: '—' }; const s = c.seasons?.Total || c.seasons?.Kharif || c.seasons?.Rabi || {}; return { name: cn, emoji: c.emoji || '🌾', score: 90 - i * 3, why: c.desc || '—', yield: `${s.yield || 1500} Kg/Ha`, tips: 'Follow local KVK recommendations.', season: z.bestSeason }; }) };
+        renderRecommendations(fallback);
+      }
+    }
+
+    function renderRecommendations(data) {
+      document.getElementById('aiLoading').style.display = 'none';
+      document.getElementById('recoIntro').textContent = data.overview;
+      const grid = document.getElementById('cropGrid');
+      grid.innerHTML = '';
+      data.crops.forEach((c, i) => {
+        const div = document.createElement('div');
+        div.className = 'crop-card' + (i === 0 ? ' top' : '');
+        div.innerHTML = `${i === 0 ? '<div class="badge">⭐ Top Pick</div>' : ''}<div class="crop-icon">${c.emoji}</div><div class="crop-name">${c.name}</div><div class="crop-season">${c.season} · Score: ${c.score}/100</div><div style="display:flex;align-items:center;gap:6px;margin-bottom:8px;"><div class="yield-bar" style="flex:1"><div class="yield-fill" style="width:${c.score}%"></div></div><span style="font-size:0.7rem;font-weight:700;color:var(--earth)">${c.score}%</span></div><div style="font-size:0.78rem;color:var(--muted);line-height:1.4;">${c.why}</div><div style="font-size:0.75rem;color:var(--leaf);margin-top:6px;font-weight:600;">Yield: ${c.yield}</div>`;
+        div.onclick = () => openCropModal(c.name);
+        grid.appendChild(div);
+      });
+      document.getElementById('aiContent').classList.add('visible');
+    }
+
+    // ═══════════════════════════════════════════════
+    //  SOIL-BASED PREDICTOR (from crop_prediction_app_02)
+    // ═══════════════════════════════════════════════
+    const soilData = {
+      Black: { crops: [{ crop: "Oil seeds", score: 126.6 }, { crop: "Ground Nuts", score: 126.3 }, { crop: "Maize", score: 125.8 }, { crop: "Paddy", score: 125.8 }, { crop: "Cotton", score: 125.3 }] },
+      Clayey: { crops: [{ crop: "Millets", score: 126.6 }, { crop: "Wheat", score: 125.9 }, { crop: "Maize", score: 125.6 }, { crop: "Sugarcane", score: 125.4 }, { crop: "Pulses", score: 124.8 }] },
+      Loamy: { crops: [{ crop: "Ground Nuts", score: 126.7 }, { crop: "Paddy", score: 126.7 }, { crop: "Maize", score: 126.0 }, { crop: "Sugarcane", score: 125.7 }, { crop: "Cotton", score: 125.2 }] },
+      Red: { crops: [{ crop: "Tobacco", score: 127.2 }, { crop: "Sugarcane", score: 127.0 }, { crop: "Ground Nuts", score: 126.6 }, { crop: "Barley", score: 125.6 }, { crop: "Paddy", score: 125.6 }] },
+      Sandy: { crops: [{ crop: "Wheat", score: 25.8 }, { crop: "Cotton", score: 25.5 }, { crop: "Sugarcane", score: 25.5 }, { crop: "Paddy", score: 25.6 }, { crop: "Oil seeds", score: 25.3 }] }
+    };
+    let selectedSoil = "Black", barChart = null;
+
+    document.querySelectorAll('.soil-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.soil-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedSoil = btn.dataset.soil;
+      });
+    });
+
+    function adjustScore(base, temp, humidity, moisture) {
+      const tAdj = (temp - 30) * -0.12, hAdj = (humidity - 60) * 0.08, mAdj = (moisture - 45) * 0.06;
+      return Math.max(2, Math.min(155, base + tAdj + hAdj + mAdj));
+    }
+    function suitClass(s) { return s >= 120 ? 'suit-excellent' : s >= 90 ? 'suit-good' : s >= 50 ? 'suit-fair' : 'suit-poor'; }
+    function suitLabel(s) { return s >= 120 ? 'Excellent' : s >= 90 ? 'Good' : s >= 50 ? 'Fair' : 'Poor'; }
+
+    function runPrediction() {
+      const temp = parseInt(document.getElementById('temp').value);
+      const hum = parseInt(document.getElementById('humidity').value);
+      const moi = parseInt(document.getElementById('moisture').value);
+      const loading = document.getElementById('pred-loading');
+      const results = document.getElementById('pred-results');
+      loading.style.display = 'block';
+      results.classList.remove('visible');
+      document.getElementById('predict-btn').disabled = true;
+      setTimeout(() => {
+        const base = soilData[selectedSoil].crops;
+        const crops = base.map(c => ({ crop: c.crop, score: Math.round(adjustScore(c.score, temp, hum, moi) * 100) / 100 })).sort((a, b) => b.score - a.score);
+        loading.style.display = 'none';
+        results.classList.add('visible');
+        document.getElementById('predict-btn').disabled = false;
+        document.getElementById('r-soil').textContent = selectedSoil;
+        document.getElementById('r-temp').textContent = temp + '°C';
+        document.getElementById('r-hum').textContent = hum + '%';
+        document.getElementById('r-moi').textContent = moi + '%';
+        const best = crops[0];
+        document.getElementById('best-crop-name').textContent = best.crop;
+        document.getElementById('best-score-pill').textContent = 'Score ' + best.score.toFixed(1);
+        const wb = document.getElementById('warning-box');
+        if (selectedSoil === 'Sandy') { wb.style.display = 'block'; wb.textContent = '⚠ Sandy soil has low water retention. Consider drip irrigation and organic matter supplements.'; }
+        else wb.style.display = 'none';
+        const rl = document.getElementById('rank-list');
+        rl.innerHTML = '';
+        crops.forEach((c, i) => {
+          const pct = Math.round((c.score / crops[0].score) * 100);
+          const div = document.createElement('div'); div.className = 'rank-item';
+          div.innerHTML = `<span class="rank-num">#${i + 1}</span><span class="rank-crop">${c.crop}</span><div class="rank-bar-wrap"><div class="rank-bar" style="width:${pct}%"></div></div><span class="rank-score">${c.score.toFixed(1)}</span><span class="suit-badge ${suitClass(c.score)}">${suitLabel(c.score)}</span>`;
+          rl.appendChild(div);
+        });
+        if (barChart) barChart.destroy();
+        barChart = new Chart(document.getElementById('bar-chart'), { type: 'bar', data: { labels: crops.map(c => c.crop), datasets: [{ label: 'Suitability score', data: crops.map(c => parseFloat(c.score.toFixed(1))), backgroundColor: crops.map((_, i) => i === 0 ? '#639922' : '#C0DD97'), borderRadius: 4 }] }, options: { responsive: true, maintainAspectRatio: false, indexAxis: 'y', plugins: { legend: { display: false } }, scales: { x: { min: Math.max(0, Math.floor(crops[4].score) - 5), grid: { color: 'rgba(0,0,0,0.06)' }, ticks: { color: '#5F5E5A', font: { size: 12 } } }, y: { grid: { display: false }, ticks: { color: '#5F5E5A', font: { size: 13 } } } } } });
+        results.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, 700);
+    }
+
+    // ═══════════════════════════════════════════════
+    //  CROP REQUIREMENTS LOOKUP
+    // ═══════════════════════════════════════════════
+    const cropRequirements = {
+      "rice": { display: "Rice", emoji: "🌾", family: "Cereal grain · Oryza sativa", soil: "Clayey", soilAlt: "Also: Loamy", moisture: 60, moistureRange: "55–70%", humidity: 70, humidityRange: "65–80%", tip: "Rice thrives in waterlogged or flooded fields. Clayey soil holds water best, reducing irrigation needs." },
+      "paddy": { display: "Paddy (Rice)", emoji: "🌾", family: "Cereal grain · Oryza sativa", soil: "Clayey", soilAlt: "Also: Loamy", moisture: 60, moistureRange: "55–70%", humidity: 70, humidityRange: "65–80%", tip: "Paddy is the harvested form of rice. Same conditions apply — flooded or very moist clayey fields are ideal." },
+      "wheat": { display: "Wheat", emoji: "🌿", family: "Cereal grain · Triticum aestivum", soil: "Clayey", soilAlt: "Also: Loamy", moisture: 40, moistureRange: "35–50%", humidity: 55, humidityRange: "50–65%", tip: "Wheat prefers cool, dry conditions at harvest. Avoid waterlogging — well-drained clayey or loamy soils work best." },
+      "maize": { display: "Maize (Corn)", emoji: "🌽", family: "Cereal grain · Zea mays", soil: "Loamy", soilAlt: "Also: Black", moisture: 50, moistureRange: "45–60%", humidity: 60, humidityRange: "55–70%", tip: "Maize needs well-drained loamy soil. It is sensitive to waterlogging but requires consistent moisture during flowering." },
+      "corn": { display: "Maize (Corn)", emoji: "🌽", family: "Cereal grain · Zea mays", soil: "Loamy", soilAlt: "Also: Black", moisture: 50, moistureRange: "45–60%", humidity: 60, humidityRange: "55–70%", tip: "Corn grows best in fertile loamy soils with good drainage and consistent moisture." },
+      "sugarcane": { display: "Sugarcane", emoji: "🎋", family: "Grass · Saccharum officinarum", soil: "Loamy", soilAlt: "Also: Red, Black", moisture: 55, moistureRange: "50–65%", humidity: 65, humidityRange: "60–75%", tip: "Sugarcane is a heavy feeder and water-loving crop. Deep, well-drained loamy soils with high organic content are ideal." },
+      "cotton": { display: "Cotton", emoji: "☁️", family: "Fiber crop · Gossypium hirsutum", soil: "Black", soilAlt: "Also: Loamy", moisture: 45, moistureRange: "40–55%", humidity: 55, humidityRange: "50–65%", tip: "Cotton thrives in black (Regur) soil due to its high moisture-retention capacity. Avoid waterlogging during boll development." },
+      "pulses": { display: "Pulses", emoji: "🫘", family: "Legumes · Various species", soil: "Loamy", soilAlt: "Also: Sandy", moisture: 35, moistureRange: "30–45%", humidity: 50, humidityRange: "45–60%", tip: "Pulses fix atmospheric nitrogen and prefer light, well-drained soils. Over-irrigation is harmful." },
+      "groundnuts": { display: "Ground Nuts", emoji: "🥜", family: "Legume · Arachis hypogaea", soil: "Sandy", soilAlt: "Also: Loamy, Red", moisture: 40, moistureRange: "35–50%", humidity: 55, humidityRange: "50–65%", tip: "Groundnuts need loose sandy or loamy soil for pegs to penetrate easily. Good drainage is essential." },
+      "peanuts": { display: "Peanuts", emoji: "🥜", family: "Legume · Arachis hypogaea", soil: "Sandy", soilAlt: "Also: Loamy", moisture: 40, moistureRange: "35–50%", humidity: 55, humidityRange: "50–65%", tip: "Sandy soils allow peanut pods to develop underground without resistance. Avoid heavy clay." },
+      "millets": { display: "Millets", emoji: "🌾", family: "Cereal grain · Pennisetum glaucum", soil: "Sandy", soilAlt: "Also: Red", moisture: 30, moistureRange: "25–40%", humidity: 45, humidityRange: "40–55%", tip: "Millets are drought-tolerant and well-suited to low-fertility sandy soils. Ideal for semi-arid regions." },
+      "bajra": { display: "Bajra (Pearl Millet)", emoji: "🌾", family: "Cereal grain · Pennisetum glaucum", soil: "Sandy", soilAlt: "Also: Red, Loamy", moisture: 28, moistureRange: "22–38%", humidity: 40, humidityRange: "35–55%", tip: "Bajra is the most drought-tolerant cereal. Thrives in sandy soils and arid climates of Rajasthan and Gujarat." },
+      "jowar": { display: "Jowar (Sorghum)", emoji: "🌾", family: "Cereal grain · Sorghum bicolor", soil: "Black", soilAlt: "Also: Loamy", moisture: 38, moistureRange: "30–45%", humidity: 50, humidityRange: "45–60%", tip: "Jowar grows well in deep black soils. Semi-arid conditions suit it perfectly. Grown for grain and fodder." },
+      "barley": { display: "Barley", emoji: "🌿", family: "Cereal grain · Hordeum vulgare", soil: "Loamy", soilAlt: "Also: Red, Sandy", moisture: 38, moistureRange: "30–45%", humidity: 50, humidityRange: "45–60%", tip: "Barley tolerates poor soils better than wheat. Prefers well-drained loamy or red soils and cool dry climates." },
+      "tobacco": { display: "Tobacco", emoji: "🍂", family: "Solanaceae · Nicotiana tabacum", soil: "Red", soilAlt: "Also: Sandy", moisture: 40, moistureRange: "35–50%", humidity: 55, humidityRange: "50–65%", tip: "Tobacco thrives in red laterite soils and sandy loam. Needs moderate moisture and good drainage." },
+      "oil seeds": { display: "Oil Seeds", emoji: "🌻", family: "Various oilseed crops", soil: "Black", soilAlt: "Also: Loamy", moisture: 42, moistureRange: "35–50%", humidity: 55, humidityRange: "50–65%", tip: "Oil seeds like sunflower and mustard grow well in black or loamy soils with moderate moisture." },
+      "soybean": { display: "Soybean", emoji: "🫛", family: "Legume · Glycine max", soil: "Loamy", soilAlt: "Also: Black", moisture: 48, moistureRange: "40–55%", humidity: 60, humidityRange: "55–70%", tip: "Soybeans grow best in well-drained loamy soils with adequate phosphorus and neutral pH." },
+      "mustard": { display: "Rapeseed & Mustard", emoji: "🌼", family: "Brassica · Brassica juncea", soil: "Loamy", soilAlt: "Also: Sandy", moisture: 35, moistureRange: "30–45%", humidity: 50, humidityRange: "45–60%", tip: "Mustard prefers cool winters and well-drained loamy soil. Rajasthan, UP, and Haryana are major producers." },
+      "tomato": { display: "Tomato", emoji: "🍅", family: "Solanaceae · Solanum lycopersicum", soil: "Loamy", soilAlt: "Also: Red", moisture: 45, moistureRange: "40–55%", humidity: 60, humidityRange: "55–70%", tip: "Tomatoes prefer fertile, well-drained loamy soil. Consistent moisture is critical — drought causes blossom drop." },
+      "potato": { display: "Potato", emoji: "🥔", family: "Solanaceae · Solanum tuberosum", soil: "Sandy", soilAlt: "Also: Loamy", moisture: 50, moistureRange: "45–60%", humidity: 65, humidityRange: "60–75%", tip: "Potatoes need loose, well-aerated sandy or sandy loam soil so tubers can expand freely underground." },
+      "onion": { display: "Onion", emoji: "🧅", family: "Alliaceae · Allium cepa", soil: "Loamy", soilAlt: "Also: Sandy", moisture: 40, moistureRange: "35–50%", humidity: 50, humidityRange: "45–60%", tip: "Onions thrive in well-drained loamy soils. Waterlogging causes bulb rot — avoid heavy clay." },
+      "banana": { display: "Banana", emoji: "🍌", family: "Musaceae · Musa acuminata", soil: "Loamy", soilAlt: "Also: Red", moisture: 60, moistureRange: "55–70%", humidity: 70, humidityRange: "65–80%", tip: "Banana is a high water-demanding crop. Deep, rich loamy soils with excellent drainage and tropical humidity are ideal." },
+      "mango": { display: "Mango", emoji: "🥭", family: "Anacardiaceae · Mangifera indica", soil: "Red", soilAlt: "Also: Loamy", moisture: 40, moistureRange: "35–50%", humidity: 55, humidityRange: "50–65%", tip: "Mango trees prefer deep, well-drained red or loamy soils. A dry period before flowering improves fruit set." },
+      "jute": { display: "Jute", emoji: "🌿", family: "Fiber crop · Corchorus capsularis", soil: "Loamy", soilAlt: "Also: Clayey", moisture: 55, moistureRange: "50–65%", humidity: 70, humidityRange: "65–80%", tip: "Jute requires high humidity and warm temperatures. Alluvial loamy soils along river plains are ideal." },
+      "gram": { display: "Gram (Chickpea)", emoji: "🥙", family: "Legume · Cicer arietinum", soil: "Loamy", soilAlt: "Also: Sandy", moisture: 35, moistureRange: "28–45%", humidity: 48, humidityRange: "40–58%", tip: "Chickpea fixes atmospheric nitrogen. Cool dry Rabi conditions and well-drained soils are ideal." },
+      "chickpea": { display: "Gram (Chickpea)", emoji: "🥙", family: "Legume · Cicer arietinum", soil: "Loamy", soilAlt: "Also: Sandy", moisture: 35, moistureRange: "28–45%", humidity: 48, humidityRange: "40–58%", tip: "Chickpea grows best in cool, dry Rabi conditions. Well-drained loamy soils with neutral pH are ideal." },
+      "tur": { display: "Tur (Arhar)", emoji: "🫛", family: "Legume · Cajanus cajan", soil: "Black", soilAlt: "Also: Red, Loamy", moisture: 40, moistureRange: "35–50%", humidity: 55, humidityRange: "48–65%", tip: "Pigeon pea is drought-tolerant and grows well in black or loamy soils. Mixed cropping with cereals is common." },
+    };
+    const popularCrops = ["Rice", "Wheat", "Cotton", "Sugarcane", "Maize", "Bajra", "Groundnuts", "Soybean", "Gram", "Mustard", "Jowar", "Jute"];
+
+    // Build suggestion chips
+    const chipsEl = document.getElementById('suggestion-chips');
+    popularCrops.forEach(name => {
+      const chip = document.createElement('button');
+      chip.className = 'chip'; chip.textContent = name;
+      chip.addEventListener('click', () => { document.getElementById('lookup-input').value = name; doLookup(name); });
+      chipsEl.appendChild(chip);
+    });
+
+    function doLookup(rawQuery) {
+      const q = rawQuery.trim().toLowerCase();
+      const resultBox = document.getElementById('lookup-result');
+      const notFound = document.getElementById('lookup-not-found');
+      resultBox.style.display = 'none'; notFound.style.display = 'none';
+      if (!q) return;
+      let data = cropRequirements[q];
+      if (!data) { const k = Object.keys(cropRequirements).find(key => key.includes(q) || q.includes(key)); if (k) data = cropRequirements[k]; }
+      if (!data) {
+        const names = [...new Set(Object.values(cropRequirements).map(d => d.display))];
+        document.getElementById('lnf-suggest').textContent = names.slice(0, 6).join(', ');
+        notFound.style.display = 'block'; return;
+      }
+      document.getElementById('lr-emoji').textContent = data.emoji;
+      document.getElementById('lr-name').textContent = data.display;
+      document.getElementById('lr-family').textContent = data.family;
+      document.getElementById('lr-soil').textContent = data.soil + ' soil';
+      document.getElementById('lr-soil-alt').textContent = data.soilAlt;
+      document.getElementById('lr-moisture').textContent = data.moisture + '%';
+      document.getElementById('lr-moisture-range').textContent = 'Ideal: ' + data.moistureRange;
+      document.getElementById('lr-humidity').textContent = data.humidity + '%';
+      document.getElementById('lr-humidity-range').textContent = 'Ideal: ' + data.humidityRange;
+      document.getElementById('lr-tip').innerHTML = '<strong>💡 Tip:</strong> ' + data.tip;
+      resultBox.dataset.soil = data.soil; resultBox.dataset.moisture = data.moisture; resultBox.dataset.humidity = data.humidity;
+      resultBox.style.display = 'block';
+    }
+    document.getElementById('lookup-btn').addEventListener('click', () => doLookup(document.getElementById('lookup-input').value));
+    document.getElementById('lookup-input').addEventListener('keydown', e => { if (e.key === 'Enter') doLookup(e.target.value); });
+
+    // Apply to predictor
+    document.getElementById('apply-factors-btn').addEventListener('click', () => {
+      const rb = document.getElementById('lookup-result');
+      const soil = rb.dataset.soil;
+      const moisture = parseInt(rb.dataset.moisture);
+      const humidity = parseInt(rb.dataset.humidity);
+      document.querySelectorAll('.soil-btn').forEach(b => b.classList.toggle('active', b.dataset.soil === soil));
+      selectedSoil = soil;
+      const mEl = document.getElementById('moisture'); mEl.value = Math.min(70, Math.max(20, moisture));
+      document.getElementById('moisture-val').textContent = mEl.value + '%';
+      const hEl = document.getElementById('humidity'); hEl.value = Math.min(80, Math.max(40, humidity));
+      document.getElementById('humidity-val').textContent = hEl.value + '%';
+      document.getElementById('predictSection').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      const btn = document.getElementById('apply-factors-btn');
+      btn.textContent = '✅ Applied! Adjust temperature then click Analyse';
+      setTimeout(() => { btn.textContent = '⬆ Apply these conditions to the Predictor above'; }, 3000);
+    });
+
+    // ═══════════════════════════════════════════════
+    //  DATA CHARTS
+    // ═══════════════════════════════════════════════
+    function renderAreaChart() {
+      const data = CROP_DATA.filter(c => c.seasons?.Total?.area).sort((a, b) => b.seasons.Total.area - a.seasons.Total.area).slice(0, 8);
+      const max = data[0].seasons.Total.area;
+      document.getElementById('areaChart').innerHTML = data.map(c => `<div class="bar-row"><div class="bar-label">${c.emoji} ${c.name}</div><div class="bar-track"><div class="bar-fill" style="width:${(c.seasons.Total.area / max * 100).toFixed(1)}%;background:linear-gradient(90deg,var(--earth),var(--leaf));"><span>${c.seasons.Total.area.toFixed(0)}</span></div></div><div class="bar-val">${c.seasons.Total.area.toFixed(0)}</div></div>`).join('');
+    }
+    function renderYieldChart() {
+      const data = CROP_DATA.filter(c => c.seasons?.Total?.yield && c.seasons.Total.yield < 50000).sort((a, b) => b.seasons.Total.yield - a.seasons.Total.yield).slice(0, 8);
+      const max = data[0].seasons.Total.yield;
+      document.getElementById('yieldChart').innerHTML = data.map(c => `<div class="bar-row"><div class="bar-label">${c.emoji} ${c.name}</div><div class="bar-track"><div class="bar-fill" style="width:${(c.seasons.Total.yield / max * 100).toFixed(1)}%;background:linear-gradient(90deg,var(--soil),var(--harvest));"><span>${c.seasons.Total.yield}</span></div></div><div class="bar-val">${c.seasons.Total.yield}</div></div>`).join('');
+    }
+    function renderProdChart() {
+      const data = CROP_DATA.filter(c => c.seasons?.Total?.prod && c.seasons.Total.prod < 2000).sort((a, b) => b.seasons.Total.prod - a.seasons.Total.prod).slice(0, 8);
+      const max = data[0].seasons.Total.prod;
+      document.getElementById('prodChart').innerHTML = data.map(c => `<div class="bar-row"><div class="bar-label">${c.emoji} ${c.name}</div><div class="bar-track"><div class="bar-fill" style="width:${(c.seasons.Total.prod / max * 100).toFixed(1)}%;background:linear-gradient(90deg,#1a5276,var(--sky));"><span>${c.seasons.Total.prod.toFixed(0)}</span></div></div><div class="bar-val">${c.seasons.Total.prod.toFixed(0)}</div></div>`).join('');
+    }
+    function filterSeason(s, btn) {
+      document.querySelectorAll('.season-tab').forEach(t => t.classList.remove('active')); btn.classList.add('active');
+      const filtered = CROP_DATA.filter(c => c.seasons?.[s]);
+      document.getElementById('seasonList').innerHTML = filtered.map(c => `<div class="crop-row" onclick="openCropModal('${c.name}')"><div class="cr-emoji">${c.emoji}</div><div class="cr-info"><div class="cr-name">${c.name}</div><div class="cr-area">${SEASON_EMOJIS[s] || ''} Area: ${c.seasons[s].area?.toFixed(1) || '—'} L.Ha | Yield: ${c.seasons[s].yield || '—'} Kg/Ha</div></div><span class="material-symbols-outlined">chevron_right</span></div>`).join('');
+    }
+    function filterCrops() {
+      const q = document.getElementById('searchInput').value.toLowerCase();
+      const res = CROP_DATA.filter(c => c.name.toLowerCase().includes(q));
+      const el = document.getElementById('searchResults');
+      if (!q) { el.innerHTML = '<div style="color:var(--muted);font-size:0.83rem;padding:0.5rem;">Type a crop name to search…</div>'; return; }
+      el.innerHTML = res.length ? res.map(c => `<div class="crop-row" onclick="openCropModal('${c.name}')"><div class="cr-emoji">${c.emoji}</div><div class="cr-info"><div class="cr-name">${c.name}</div><div class="cr-area">Prod: ${c.seasons?.Total?.prod?.toFixed(0) || '—'} L.MT | Yield: ${c.seasons?.Total?.yield || '—'} Kg/Ha</div></div><span class="material-symbols-outlined">chevron_right</span></div>`).join('') : '<div style="color:var(--muted);font-size:0.83rem;padding:0.5rem;">No crops found.</div>';
+    }
+
+    // ═══════════════════════════════════════════════
+    //  MODAL
+    // ═══════════════════════════════════════════════
+    function openCropModal(name) {
+      const c = CROP_DATA.find(x => x.name === name); if (!c) return;
+      document.getElementById('modalEmoji').textContent = c.emoji;
+      document.getElementById('modalTitle').textContent = c.name;
+      const seasons = Object.keys(c.seasons);
+      document.getElementById('modalSeason').textContent = seasons.map(s => `${SEASON_EMOJIS[s] || ''} ${s}`).join(' · ');
+      const total = c.seasons.Total || c.seasons[seasons[0]];
+      document.getElementById('modalBadges').innerHTML = `<span style="background:var(--sand);border-radius:20px;padding:5px 12px;font-size:0.78rem;font-weight:600;color:var(--earth);">📦 Prod: ${total.prod?.toFixed(1) || '—'} L.MT</span><span style="background:var(--sand);border-radius:20px;padding:5px 12px;font-size:0.78rem;font-weight:600;color:var(--soil);">📐 Area: ${total.area?.toFixed(1) || '—'} L.Ha</span><span style="background:var(--sand);border-radius:20px;padding:5px 12px;font-size:0.78rem;font-weight:600;color:var(--leaf);">⚡ Yield: ${total.yield || '—'} Kg/Ha</span><span style="background:#e8f5e9;border-radius:20px;padding:5px 12px;font-size:0.78rem;font-weight:600;color:var(--success);">📍 ${c.zone || 'Pan-India'}</span>`;
+      const years = ['2021-22', '2022-23', '2023-24', '2024-25', '2025-26'];
+      const trend = c.trend || []; const maxT = Math.max(...trend) || 1;
+      const up = trend.length > 1 && trend[trend.length - 1] > trend[0];
+      document.getElementById('modalChart').innerHTML = trend.map((v, i) => `<div class="year-row"><div class="year-lbl">${years[i]}</div><div class="year-track"><div class="year-fill" style="width:${(v / maxT * 100).toFixed(1)}%"><span>${v.toFixed(1)}</span></div></div><span class="trend-badge ${up ? 'up' : 'down'}">${up ? '↑' : '↓'}</span></div>`).join('');
+      document.getElementById('modalDesc').textContent = c.desc;
+      document.getElementById('modalOverlay').classList.add('visible');
+    }
+    function closeModal(e) { if (!e || e.target === document.getElementById('modalOverlay')) document.getElementById('modalOverlay').classList.remove('visible'); }
+
+    // ═══════════════════════════════════════════════
+    //  KISANAI CHAT ENGINE (upgraded from widget)
+    // ═══════════════════════════════════════════════
+    const KC_SYSTEM_OLD = `You are KisanAI, an expert AI farming assistant for Indian farmers. You have deep knowledge about:
+- Crop selection, planting seasons, and harvesting calendars
+- Soil health, pH testing, and soil improvement techniques  
+- Irrigation methods (drip, sprinkler, flood) and water management
+- Organic and inorganic fertilizers and their correct dosage/timing
+- Pest and disease identification and integrated pest management (IPM)
+- Weather patterns and their impact on farming decisions
+- Government schemes: PM Kisan, Kisan Credit Card, PMFBY crop insurance, eNAM, soil health card
+- MSP (Minimum Support Price) and market selling strategies
+- Post-harvest storage, food preservation, and value addition
+- Sustainable and organic farming practices
+
+Always give practical, actionable advice in simple language. When relevant, mention specific product names, quantities, and timing. If a farmer describes a problem, ask clarifying questions. Be warm, respectful, and encouraging — mix in natural Hindi phrases like Namaste, bhai, kisan, fasal, kheti where appropriate. Keep responses focused and complete. Mention safety precautions when discussing chemicals.`;
+
+    const KC_SYSTEM = `You are KisanAI, a practical farming assistant for Indian farmers.
+
+Rules for every reply:
+- Use very simple English with a few natural Hindi words when helpful.
+- Keep the answer short and easy to understand.
+- Use this structure:
+Answer:
+- point 1
+- point 2
+- point 3
+Next step:
+- one clear next action
+- If chemicals are mentioned, add one safety line.
+- Do not use tables, JSON, code, markdown headings, or long paragraphs.
+- If the question is unclear, ask only one short clarifying question.`;
+
+    const kcHistory = [];
+    let kcIsSending = false;
+
+    const kcMessagesEl = document.getElementById('kcMessages');
+    const kcInputEl = document.getElementById('kcInput');
+    const kcSendBtnEl = document.getElementById('kcSendBtn');
+
+    function kcAppendMsg(role, html) {
+      // Remove welcome card on first message
+      const welcome = kcMessagesEl.querySelector('.kc-welcome');
+      if (welcome) welcome.remove();
+      // Hide quick buttons after first user message
+      if (role === 'user') document.getElementById('kcQuickBtns').style.display = 'none';
+
+      const wrap = document.createElement('div');
+      wrap.className = 'kc-msg ' + role;
+      const avatarChar = role === 'user' ? '👤' : '🌾';
+      wrap.innerHTML = `<div class="kc-msg-avatar">${avatarChar}</div><div class="kc-bubble">${html}</div>`;
+      kcMessagesEl.appendChild(wrap);
+      kcMessagesEl.scrollTop = kcMessagesEl.scrollHeight;
+      return wrap;
+    }
+
+    function kcShowTyping() {
+      const wrap = document.createElement('div');
+      wrap.className = 'kc-msg ai';
+      wrap.id = 'kc-typing';
+      wrap.innerHTML = `<div class="kc-msg-avatar">🌾</div><div class="kc-typing-bubble"><span></span><span></span><span></span></div>`;
+      kcMessagesEl.appendChild(wrap);
+      kcMessagesEl.scrollTop = kcMessagesEl.scrollHeight;
+    }
+
+    function kcRemoveTyping() {
+      const t = document.getElementById('kc-typing');
+      if (t) t.remove();
+    }
+
+    function kcFormatTextOld(text) {
+      // Basic markdown-lite: bold **x**, newlines → <br>
+      return text
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\n/g, '<br>');
+    }
+
+    function kcEscapeHtml(text) {
+      return (text || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function kcNormalizeReply(text) {
+      return (text || '')
+        .replace(/```[\s\S]*?```/g, ' ')
+        .replace(/\b(assistant|farmer|system)\s*:/gi, '')
+        .replace(/\n{3,}/g, '\n\n')
+        .trim();
+    }
+
+    function kcLooksUnclear(text) {
+      const t = (text || '').trim();
+      if (!t || t.length < 24) return true;
+      if ((t.match(/https?:\/\//g) || []).length > 2) return true;
+      if ((t.match(/[{}[\]`]/g) || []).length > 10) return true;
+      return false;
+    }
+
+    function kcLocalAnswer(msg, locContext, zoneCtx) {
+      const q = (msg || '').toLowerCase();
+      const season = zoneCtx?.bestSeason || 'Kharif';
+      const soil = zoneCtx?.soil || 'mixed soil';
+      const crops = (zoneCtx?.crops || ['Rice', 'Wheat', 'Maize']).slice(0, 3).join(', ');
+
+      if (q.includes('scheme') || q.includes('government') || q.includes('yojana')) {
+        return `Answer:\n- Check PM-KISAN for income support if your land records are updated.\n- Kisan Credit Card can help with short-term crop expenses at lower interest.\n- PMFBY crop insurance is useful before sowing season starts.\nNext step:\n- Visit your nearest CSC, agriculture office, or pmkisan.gov.in with Aadhaar, bank passbook, and land papers.`;
+      }
+      if (q.includes('irrigation') || q.includes('water')) {
+        return `Answer:\n- Give irrigation in the early morning or evening to reduce water loss.\n- Use mulching and small field channels to keep moisture in the soil.\n- For ${soil}, give light irrigation at proper intervals instead of heavy flooding.\nNext step:\n- Check 2 to 3 inches below the soil surface; irrigate only if it feels dry.`;
+      }
+      if (q.includes('soil') || q.includes('fertility') || q.includes('ph')) {
+        return `Answer:\n- Add well-decomposed FYM or compost before sowing.\n- Use a soil test report to decide urea, DAP, potash, and micronutrients.\n- Green manure, crop rotation, and residue recycling improve long-term fertility.\nNext step:\n- Get a soil test from your nearest lab or KVK before the next fertilizer dose.`;
+      }
+      if (q.includes('disease') || q.includes('pest') || q.includes('insect')) {
+        return `Answer:\n- First identify whether the problem is insect, fungus, bacteria, or nutrient deficiency.\n- Remove badly affected leaves and avoid overwatering or excess nitrogen.\n- Use the recommended pesticide or fungicide only after matching the symptom properly.\nNext step:\n- Send a photo or tell me the crop, leaf color, spots, and stage of damage.\n- Safety: wear gloves, mask, and avoid spraying during strong wind or noon heat.`;
+      }
+      if (q.includes('msp') || q.includes('price') || q.includes('market')) {
+        return `Answer:\n- MSP changes by crop and season, so check the latest government update before selling.\n- Compare MSP with mandi rates because local traders may offer more or less.\n- Clean grading and proper drying usually improve the final selling price.\nNext step:\n- Tell me your crop name and state, and I will guide you on the best selling approach.`;
+      }
+      if (q.includes('crop') || q.includes('season') || q.includes('best crops')) {
+        return `Answer:\n- For your area near ${locContext}, good options are ${crops}.\n- ${season} is the better planning season for your agro-climatic zone.\n- Start with crops that match local rainfall, market demand, and your irrigation capacity.\nNext step:\n- Tell me your soil type, irrigation availability, and farm size for a more exact crop suggestion.`;
+      }
+      return `Answer:\n- I can help with crop choice, soil health, irrigation, pest control, weather planning, and farmer schemes.\n- For your area near ${locContext}, ${season} planning and ${soil} conditions are important.\n- Share one clear farm problem so I can give a precise answer.\nNext step:\n- Tell me crop name, soil type, irrigation status, and the issue you are facing.`;
+    }
+
+    function kcFormatText(text) {
+      const safe = kcEscapeHtml(kcNormalizeReply(text));
+      const withBold = safe.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+      const lines = withBold.split('\n');
+      const html = [];
+      let inList = false;
+
+      lines.forEach(rawLine => {
+        const line = rawLine.trim();
+        if (!line) {
+          if (inList) { html.push('</ul>'); inList = false; }
+          return;
+        }
+        if (/^[A-Za-z ]+:$/.test(line)) {
+          if (inList) { html.push('</ul>'); inList = false; }
+          html.push(`<div style="font-weight:700;margin:8px 0 4px;">${line}</div>`);
+          return;
+        }
+        if (/^[-*]\s+/.test(line) || /^\d+\.\s+/.test(line)) {
+          if (!inList) { html.push('<ul style="margin:6px 0 6px 18px;padding:0;">'); inList = true; }
+          html.push(`<li style="margin:4px 0;">${line.replace(/^[-*]\s+/, '').replace(/^\d+\.\s+/, '')}</li>`);
+          return;
+        }
+        if (inList) { html.push('</ul>'); inList = false; }
+        html.push(`<div>${line}</div>`);
+      });
+
+      if (inList) html.push('</ul>');
+      return html.join('');
+    }
+
+    async function kcSend(overrideText) {
+      const msg = (overrideText || kcInputEl.value).trim();
+      if (!msg || kcIsSending) return;
+      kcInputEl.value = '';
+      kcInputEl.style.height = 'auto';
+      kcIsSending = true;
+      kcSendBtnEl.disabled = true;
+
+      kcAppendMsg('user', kcEscapeHtml(msg));
+      kcHistory.push({ role: 'user', content: msg });
+      kcShowTyping();
+
+      // Build context-aware system prompt with location if available
+      const locContext = document.getElementById('locName')?.textContent || 'India';
+      const zoneCtx = ZONE_CLIMATE[userZone || 'default'];
+      const contextualSystem = KC_SYSTEM + `\n\nFarmer's current location context: ${locContext}. Agro-climatic zone: ${zoneCtx.zone}. Climate: ${zoneCtx.climate}. Best season: ${zoneCtx.bestSeason}. Soil type: ${zoneCtx.soil}. Use this context naturally when giving advice.\n\nCurrent farmer question: ${msg}\nReply in 4 to 6 short bullet points maximum.`;
+      const prompt = buildChatPrompt(contextualSystem, kcHistory);
+
+      try {
+        const aiReply = cleanAIResponse(await requestBrowserAI(prompt));
+        kcRemoveTyping();
+        const finalReply = kcLooksUnclear(aiReply) ? kcLocalAnswer(msg, locContext, zoneCtx) : aiReply;
+        kcHistory.push({ role: 'assistant', content: finalReply });
+        kcAppendMsg('ai', kcFormatText(finalReply));
+      } catch (e) {
+        kcRemoveTyping();
+        const fallbackReply = kcLocalAnswer(msg, locContext, zoneCtx);
+        kcHistory.push({ role: 'assistant', content: fallbackReply });
+        kcAppendMsg('ai', kcFormatText(fallbackReply));
+      }
+
+      kcIsSending = false;
+      kcSendBtnEl.disabled = false;
+      kcInputEl.focus();
+    }
+
+    function kcQuickAsk(text) {
+      kcSend(text);
+    }
+
+    // Auto-resize textarea
+    kcInputEl.addEventListener('input', () => {
+      kcInputEl.style.height = 'auto';
+      kcInputEl.style.height = Math.min(kcInputEl.scrollHeight, 90) + 'px';
+    });
+
+    // Enter to send, Shift+Enter for newline
+    kcInputEl.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); kcSend(); }
+    });
+
+    // ═══════════════════════════════════════════════
+    //  INIT
+    // ═══════════════════════════════════════════════
+    renderAreaChart(); renderYieldChart(); renderProdChart();
+    filterSeason('Kharif', document.querySelector('.season-tab.active'));
+    document.getElementById('searchResults').innerHTML = '<div style="color:var(--muted);font-size:0.83rem;padding:0.5rem;">Type a crop name to search…</div>';
+  </script>
+</body>
+
+</html>
